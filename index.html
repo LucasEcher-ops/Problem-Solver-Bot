@@ -1,594 +1,130 @@
-<!DOCTYPE html> <html lang="pt-BR"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Problem Solver Bot | Instalação</title>
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case de portfólio do Problem Solver Bot, uma solução para tornar rotinas operacionais mais simples, rápidas e consistentes.">
+  <title>Problem Solver Bot | Case de Portfólio</title>
+  <style>
+    * { box-sizing: border-box; }
     :root {
-        --laranja: #ee4d2d;
-        --laranja-2: #ff6a39;
-        --laranja-3: #ff8a50;
-        --texto: #1f2937;
-        --cinza: #6b7280;
-        --borda: rgba(238, 77, 45, 0.18);
-        --sombra: 0 26px 70px rgba(238, 77, 45, 0.18);
+      --orange: #ee4d2d;
+      --orange-light: #ff7a45;
+      --ink: #172033;
+      --muted: #667085;
+      --surface: rgba(255,255,255,.94);
+      --line: rgba(238,77,45,.16);
+      --shadow: 0 24px 70px rgba(117,42,17,.14);
     }
-
+    html { scroll-behavior: smooth; }
     body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: Arial, Helvetica, sans-serif;
-        background:
-            radial-gradient(circle at top left, rgba(255, 122, 60, 0.32), transparent 32%),
-            radial-gradient(circle at bottom right, rgba(238, 77, 45, 0.20), transparent 34%),
-            linear-gradient(135deg, #fff7f2 0%, #fff 45%, #fff3ec 100%);
-        color: var(--texto);
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255,122,69,.26), transparent 28rem),
+        radial-gradient(circle at 95% 35%, rgba(238,77,45,.12), transparent 24rem),
+        #fffaf7;
     }
-
-    .bg-shape {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 0;
-    }
-
-    .shape {
-        position: absolute;
-        border-radius: 999px;
-        opacity: 0.14;
-        background: var(--laranja);
-        filter: blur(1px);
-    }
-
-    .shape.s1 {
-        width: 260px;
-        height: 260px;
-        top: -90px;
-        right: -70px;
-    }
-
-    .shape.s2 {
-        width: 180px;
-        height: 180px;
-        bottom: 80px;
-        left: -70px;
-    }
-
-    .shape.s3 {
-        width: 90px;
-        height: 90px;
-        top: 55%;
-        right: 8%;
-        opacity: 0.10;
-    }
-
-    .pagina {
-        position: relative;
-        z-index: 1;
-        min-height: 100vh;
-        padding: 34px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 1030px;
-    }
-
-    .hero {
-        overflow: hidden;
-        position: relative;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(10px);
-        border: 1px solid var(--borda);
-        border-radius: 34px;
-        box-shadow: var(--sombra);
-    }
-
-    .topo {
-        position: relative;
-        padding: 34px;
-        background:
-            radial-gradient(circle at 90% 20%, rgba(255,255,255,0.22), transparent 24%),
-            linear-gradient(135deg, var(--laranja), var(--laranja-2));
-        color: white;
-    }
-
-    .topo-grid {
-        display: grid;
-        grid-template-columns: 1fr 180px;
-        gap: 24px;
-        align-items: center;
-    }
-
-    .topo-linha {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-    }
-
-    .marca {
-        width: 86px;
-        height: 86px;
-        border-radius: 26px;
-        background: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
-        flex: 0 0 auto;
-        padding: 10px;
-    }
-
-    .logo-img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-    }
-
-    .titulo-area {
-        min-width: 0;
-    }
-
-    h1 {
-        margin: 0;
-        font-size: 38px;
-        line-height: 1.05;
-        letter-spacing: -0.8px;
-    }
-
-    .subtitulo {
-        margin: 12px 0 0;
-        max-width: 730px;
-        font-size: 16px;
-        line-height: 1.62;
-        color: rgba(255, 255, 255, 0.95);
-    }
-
-    .shopito-box {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .shopito-img {
-        width: 168px;
-        max-width: 100%;
-        height: auto;
-        display: block;
-        border-radius: 28px;
-        filter: drop-shadow(0 18px 28px rgba(0,0,0,0.18));
-        animation: flutuar 3.2s ease-in-out infinite;
-    }
-
-    @keyframes flutuar {
-        0%, 100% {
-            transform: translateY(0) rotate(-1deg);
-        }
-
-        50% {
-            transform: translateY(-7px) rotate(1deg);
-        }
-    }
-
-    .conteudo {
-        position: relative;
-        padding: 28px 34px 34px;
-    }
-
-    .intro-simples {
-        margin-bottom: 20px;
-        padding: 20px;
-        border-radius: 24px;
-        background: #fffaf7;
-        border: 1px solid rgba(238, 77, 45, 0.16);
-    }
-
-    .intro-simples h2 {
-        margin: 0 0 8px;
-        font-size: 21px;
-        color: #111827;
-    }
-
-    .intro-simples p {
-        margin: 0;
-        color: #4b5563;
-        font-size: 15px;
-        line-height: 1.65;
-    }
-
-    .video-card {
-        margin-bottom: 20px;
-        padding: 20px;
-        border-radius: 24px;
-        background: #ffffff;
-        border: 1px solid #f1e1da;
-        box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
-    }
-
-    .video-card h2 {
-        margin: 0 0 8px;
-        font-size: 21px;
-        color: #111827;
-    }
-
-    .video-card p {
-        margin: 0 0 14px;
-        color: #5b6472;
-        font-size: 14px;
-        line-height: 1.55;
-    }
-
-    .video-frame {
-        width: 100%;
-        border-radius: 20px;
-        overflow: hidden;
-        background: #111827;
-        border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .video-frame video {
-        width: 100%;
-        display: block;
-        max-height: 520px;
-        background: #111827;
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .passo {
-        display: grid;
-        grid-template-columns: 58px 1fr auto;
-        gap: 18px;
-        align-items: center;
-        padding: 22px;
-        border-radius: 24px;
-        background: #ffffff;
-        border: 1px solid #f1e1da;
-        box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .passo:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 18px 42px rgba(238, 77, 45, 0.12);
-    }
-
-    .numero {
-        width: 58px;
-        height: 58px;
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        font-weight: 900;
-        color: white;
-        background: linear-gradient(135deg, var(--laranja), var(--laranja-3));
-        box-shadow: 0 14px 28px rgba(238, 77, 45, 0.25);
-    }
-
-    .passo h2 {
-        margin: 0 0 6px;
-        font-size: 19px;
-        color: #111827;
-    }
-
-    .passo p {
-        margin: 0;
-        color: #5b6472;
-        font-size: 14px;
-        line-height: 1.55;
-    }
-
-    .botao {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 220px;
-        min-height: 52px;
-        padding: 15px 20px;
-        border-radius: 16px;
-        color: white;
-        text-decoration: none;
-        font-weight: 900;
-        font-size: 15px;
-        border: 0;
-        cursor: pointer;
-        transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-        white-space: nowrap;
-    }
-
-    .botao:hover {
-        transform: translateY(-1px);
-        filter: brightness(0.97);
-    }
-
-    .botao-tamper {
-        background: linear-gradient(135deg, var(--laranja), var(--laranja-2));
-        box-shadow: 0 14px 28px rgba(238, 77, 45, 0.22);
-    }
-
-    .botao-bot {
-        background: linear-gradient(135deg, #16a34a, #22c55e);
-        box-shadow: 0 14px 28px rgba(22, 163, 74, 0.18);
-    }
-
-    .botao-wms {
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
-        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18);
-    }
-
-    .box-info {
-        margin-top: 20px;
-        border-radius: 24px;
-        background: #fffaf7;
-        border: 1px solid rgba(238, 77, 45, 0.16);
-        padding: 20px;
-    }
-
-    .box-info h3 {
-        margin: 0 0 10px;
-        font-size: 17px;
-        color: #111827;
-    }
-
-    .box-info ul {
-        margin: 0;
-        padding-left: 19px;
-        color: #4b5563;
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .rodape {
-        position: relative;
-        padding: 18px 34px 28px;
-        text-align: center;
-        color: #9ca3af;
-        font-size: 12px;
-    }
-
-    .rodape strong {
-        color: var(--laranja);
-    }
-
-    @media (max-width: 900px) {
-        .topo-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .shopito-box {
-            justify-content: flex-start;
-        }
-
-        .shopito-img {
-            width: 132px;
-        }
-
-        .passo {
-            grid-template-columns: 52px 1fr;
-        }
-
-        .passo .botao {
-            grid-column: 1 / -1;
-            width: 100%;
-        }
-    }
-
-    @media (max-width: 560px) {
-        .pagina {
-            padding: 18px 10px;
-        }
-
-        .topo {
-            padding: 26px 22px 22px;
-        }
-
-        .conteudo {
-            padding: 22px;
-        }
-
-        .rodape {
-            padding: 14px 22px 24px;
-        }
-
-        .topo-linha {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        h1 {
-            font-size: 29px;
-        }
-
-        .marca {
-            width: 74px;
-            height: 74px;
-            border-radius: 22px;
-        }
-
-        .shopito-img {
-            width: 112px;
-        }
-
-        .passo {
-            padding: 18px;
-            grid-template-columns: 48px 1fr;
-            gap: 14px;
-        }
-
-        .numero {
-            width: 48px;
-            height: 48px;
-            border-radius: 16px;
-            font-size: 19px;
-        }
-
-        .botao {
-            min-width: 0;
-        }
-    }
-</style>
-</head> <body> <div class="bg-shape"> <div class="shape s1"></div> <div class="shape s2"></div> <div class="shape s3"></div> </div>
-<main class="pagina">
-    <section class="container">
-        <div class="hero">
-
-            <header class="topo">
-                <div class="topo-grid">
-                    <div class="topo-linha">
-                        <div class="marca" title="Shopee">
-                            <img
-                                class="logo-img"
-                                src="./assets/shopee-logo.png"
-                                alt="Shopee"
-                            >
-                        </div>
-
-                        <div class="titulo-area">
-                            <h1>Problem Solver Bot</h1>
-
-                            <p class="subtitulo">
-                                O Problem Solver Bot é uma ferramenta criada para ajudar os PS no dia a dia.
-                                Ele deixa algumas tarefas do WMS mais rápidas, reduz etapas repetitivas e facilita
-                                consultas que normalmente tomariam mais tempo.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="shopito-box">
-                        <img
-                            class="shopito-img"
-                            src="./assets/shopito-aprova.gif"
-                            alt="Shopito aprova"
-                        >
-                    </div>
-                </div>
-            </header>
-
-            <section class="conteudo">
-
-                <div class="intro-simples">
-                    <h2>Como funciona a instalação?</h2>
-
-                    <p>
-                        A instalação é feita em três passos simples. Primeiro instalamos uma extensão no navegador,
-                        depois instalamos o Problem Solver Bot, e por último abrimos o WMS normalmente.
-                        Depois de instalado uma vez, não precisa repetir o processo todos os dias.
-                    </p>
-                </div>
-
-                <div class="video-card">
-                    <h2>Vídeo com o passo a passo</h2>
-
-                    <p>
-                        Assista ao vídeo abaixo para acompanhar a instalação. Depois, é só seguir os botões na mesma ordem.
-                    </p>
-
-                    <div class="video-frame">
-                        <video controls preload="metadata">
-                            <source src="./assets/202607070357.mp4" type="video/mp4">
-                            Seu navegador não conseguiu abrir o vídeo.
-                        </video>
-                    </div>
-                </div>
-
-                <div class="grid">
-
-                    <div class="passo">
-                        <div class="numero">1</div>
-
-                        <div>
-                            <h2>Instalar a extensão necessária</h2>
-                            <p>
-                                Clique no botão ao lado e instale o Tampermonkey no navegador.
-                                Ele é necessário para permitir que o Problem Solver Bot funcione dentro do WMS.
-                                Se essa extensão já estiver instalada, pode ir direto para o passo 2.
-                            </p>
-                        </div>
-
-                        <a
-                            class="botao botao-tamper"
-                            href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?pli=1"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Instalar extensão
-                        </a>
-                    </div>
-
-                    <div class="passo">
-                        <div class="numero">2</div>
-
-                        <div>
-                            <h2>Instalar o Problem Solver Bot</h2>
-                            <p>
-                                Depois que a extensão estiver instalada, clique neste botão.
-                                Vai abrir uma tela de confirmação. Nessa tela, clique em instalar.
-                            </p>
-                        </div>
-
-                        <a
-                            class="botao botao-bot"
-                            href="https://www.tampermonkey.net/script_installation.php#url=https://gist.githubusercontent.com/LucasEcher-ops/64e8aa2c64b4569ad03f7100f7afebe1/raw/problem-solver-bot-loader.user.js"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Instalar bot
-                        </a>
-                    </div>
-
-                    <div class="passo">
-                        <div class="numero">3</div>
-
-                        <div>
-                            <h2>Abrir o WMS</h2>
-                            <p>
-                                Após instalar, abra o WMS normalmente.
-                                O Problem Solver Bot será carregado sozinho quando a página terminar de abrir.
-                            </p>
-                        </div>
-
-                        <a
-                            class="botao botao-wms"
-                            href="https://wms.ssc.shopee.com.br/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Abrir WMS
-                        </a>
-                    </div>
-
-                </div>
-
-                <div class="box-info">
-                    <h3>Se algo não funcionar</h3>
-
-                    <ul>
-                        <li>Confirme se o Tampermonkey foi instalado no navegador.</li>
-                        <li>Abra as extensões do Chrome e confirme se a permissão “Permitir scripts de usuário” está ativada no Tampermonkey.</li>
-                        <li>Se essa opção não aparecer, ative o “Modo do desenvolvedor” na tela de extensões.</li>
-                        <li>Depois de instalar ou liberar a permissão, feche e abra o navegador novamente.</li>
-                        <li>Volte nesta página e tente clicar em “Instalar bot” outra vez.</li>
-                        <li>Se já instalou o bot, abra o WMS e aguarde a página carregar completamente.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <footer class="rodape">
-                <strong>Problem Solver Bot</strong> · Instalação interna · Lucas Echer
-            </footer>
-
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: white; background: linear-gradient(135deg,var(--orange),var(--orange-light)); box-shadow: 0 10px 22px rgba(238,77,45,.25); }
+    .nav-link { color: var(--muted); font-weight: 700; text-decoration: none; }
+    .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.25fr .75fr; gap: 44px; align-items: center; min-height: 570px; padding: 64px; border: 1px solid var(--line); border-radius: 36px; background: var(--surface); box-shadow: var(--shadow); }
+    .hero::after { content: ""; position: absolute; width: 390px; height: 390px; right: -170px; top: -170px; border-radius: 50%; background: linear-gradient(135deg,var(--orange),var(--orange-light)); opacity: .12; }
+    .eyebrow { display: inline-flex; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--orange); background: #fff7f2; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+    h1 { max-width: 720px; margin: 22px 0 18px; font-size: clamp(44px,7vw,76px); line-height: .98; letter-spacing: -.055em; }
+    .lead { max-width: 680px; margin: 0; color: var(--muted); font-size: 19px; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 15px; font-weight: 900; text-decoration: none; }
+    .button.primary { color: white; background: linear-gradient(135deg,var(--orange),var(--orange-light)); box-shadow: 0 14px 28px rgba(238,77,45,.24); }
+    .button.secondary { border: 1px solid #e8d9d3; background: white; }
+    .bot { position: relative; z-index: 1; display: grid; place-items: center; aspect-ratio: 1; border-radius: 34px; color: white; background: linear-gradient(145deg,var(--orange),#ff955f); box-shadow: 0 28px 55px rgba(238,77,45,.28); }
+    .bot-face { width: 62%; padding: 22% 10%; border: 5px solid rgba(255,255,255,.8); border-radius: 30%; background: rgba(255,255,255,.17); text-align: center; font-size: clamp(38px,6vw,70px); line-height: 1; }
+    section.block { padding: 84px 0 0; }
+    .section-head { max-width: 720px; margin-bottom: 30px; }
+    .section-head h2 { margin: 0 0 12px; font-size: clamp(30px,4vw,46px); letter-spacing: -.035em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .card { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: 0 12px 34px rgba(23,32,51,.06); }
+    .card span { color: var(--orange); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+    .card h3 { margin: 12px 0 8px; font-size: 21px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .flow { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .step { position: relative; padding: 24px; border-radius: 22px; color: white; background: #202b40; }
+    .step strong { display: block; margin-bottom: 8px; color: #ffb08c; }
+    .step p { margin: 0; color: #d6dbe5; line-height: 1.6; }
+    .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; padding: 36px; border-radius: 28px; color: white; background: linear-gradient(135deg,#202b40,#111827); }
+    .privacy h2 { margin: 0 0 10px; font-size: 31px; }
+    .privacy p { margin: 0; color: #d3d9e4; line-height: 1.7; }
+    .privacy ul { margin: 0; padding-left: 20px; color: #eef1f6; line-height: 1.9; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 42px 0; margin-top: 72px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 42px 28px; } .bot { max-width: 320px; } .grid,.flow,.privacy { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .wrap { width: min(100% - 20px,1120px); } nav { padding: 16px 4px; } .hero { min-height: auto; border-radius: 26px; } .nav-link { display: none; } section.block { padding-top: 62px; } footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#inicio"><span class="brand-mark">PS</span>Problem Solver Bot</a>
+      <a class="nav-link" href="#case">Conheça o case ↓</a>
+    </nav>
+
+    <main id="inicio">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Projeto em destaque · Automação operacional</span>
+          <h1>Menos repetição. Mais foco em resolver.</h1>
+          <p class="lead">Uma solução criada para apoiar equipes em rotinas operacionais, organizando consultas e reduzindo etapas manuais com uma experiência simples, rápida e orientada à segurança.</p>
+          <div class="actions">
+            <a class="button primary" href="#case">Explorar o projeto</a>
+            <a class="button secondary" href="https://github.com/LucasEcher-ops" target="_blank" rel="noopener noreferrer">Perfil no GitHub</a>
+          </div>
         </div>
-    </section>
-</main>
-</body> </html>
+        <div class="bot" aria-label="Ilustração abstrata do assistente"><div class="bot-face">⌁</div></div>
+      </header>
+
+      <section class="block" id="case">
+        <div class="section-head">
+          <h2>Do problema diário a uma ferramenta útil</h2>
+          <p>O projeto nasceu da observação de tarefas repetitivas e da oportunidade de transformar etapas dispersas em um fluxo mais consistente para quem está na operação.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span>Desafio</span><h3>Rotinas fragmentadas</h3><p>Consultas e ações recorrentes exigiam muitos passos, alternância de contexto e atenção a detalhes operacionais.</p></article>
+          <article class="card"><span>Solução</span><h3>Assistência no fluxo</h3><p>Uma interface reúne atalhos, orientações e automações controladas no ponto em que o trabalho acontece.</p></article>
+          <article class="card"><span>Resultado</span><h3>Execução consistente</h3><p>Menos atrito em tarefas frequentes, melhor padronização do processo e mais tempo para analisar exceções.</p></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="section-head"><h2>Como a solução foi pensada</h2><p>A experiência prioriza clareza para o usuário e separação de responsabilidades entre interface, validação e serviços.</p></div>
+        <div class="flow">
+          <article class="step"><strong>01 · Identificar</strong><p>Entender o contexto da tarefa e apresentar somente as ações relevantes.</p></article>
+          <article class="step"><strong>02 · Validar</strong><p>Aplicar permissões e regras antes de qualquer ação crítica.</p></article>
+          <article class="step"><strong>03 · Registrar</strong><p>Manter rastreabilidade e retorno claro sobre o resultado da operação.</p></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="privacy">
+          <div><h2>Portfólio sem expor a operação</h2><p>Esta apresentação descreve o problema, as decisões de produto e a arquitetura em alto nível. Detalhes internos permanecem fora da página pública.</p></div>
+          <ul><li>Sem credenciais ou tokens</li><li>Sem endereços de sistemas internos</li><li>Sem dados operacionais ou pessoais</li><li>Sem código executável de produção</li></ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="section-head"><h2>Competências demonstradas</h2><p>Um projeto que combina visão de processo, experiência do usuário e engenharia aplicada a um problema real.</p></div>
+        <div class="grid">
+          <article class="card"><span>Produto</span><h3>Descoberta e priorização</h3><p>Mapeamento de dores reais e evolução incremental baseada no uso.</p></article>
+          <article class="card"><span>Engenharia</span><h3>Automação e integrações</h3><p>Orquestração de interface, regras de negócio e serviços com limites bem definidos.</p></article>
+          <article class="card"><span>Qualidade</span><h3>Segurança por arquitetura</h3><p>Validação no lado confiável, controle de acesso e atenção à auditabilidade.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><strong>Problem Solver Bot · Lucas Echer</strong><span>Case de portfólio · 2026</span></footer>
+  </div>
+</body>
+</html>
